@@ -19,9 +19,8 @@ export const stories: StoryItem[] = [
     readTime: "4 min read",
     excerpt:
       "Why leaving the heavy bag behind and walking with one tiny fixed-lens camera changed how I notice rain, lanterns, and stillness.",
-    r2Key: "stories/kyoto-blue-hour.jpg",
-    fallbackUrl:
-      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85",
+    r2Key: "images/IMG_20261111_101235223_HDR.jpg",
+    fallbackUrl: "/images/IMG_20261111_101235223_HDR.jpg",
     content: [
       "I used to overthink gear every time I went somewhere new. On this trip, I slipped a single compact camera into my jacket pocket and promised myself I wouldn't chase landmarks.",
       "The best twenty minutes of the day happen right after sunset—when paper lanterns warm the wooden walls while the sky overhead turns deep cobalt. With only one focal length, you stop zooming and start paying attention to where you stand.",
@@ -36,9 +35,8 @@ export const stories: StoryItem[] = [
     readTime: "3 min read",
     excerpt:
       "Photography isn't my job—it's how I slow down. Sometimes I go weeks without taking a single photo, and that's okay.",
-    r2Key: "stories/why-i-pause.jpg",
-    fallbackUrl:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=85",
+    r2Key: "images/IMG-20260619-WA0108.jpg",
+    fallbackUrl: "/images/IMG-20260619-WA0108.jpg",
     content: [
       "There is zero pressure when photography is purely yours. No client brief, no deadline, no algorithm to feed. Some weeks my camera stays on the shelf, and other days a single patch of sunlight across a coffee table pulls me right back in.",
       "I like shooting things that feel quiet: a friend lost in thought by a window, a stray shadow on concrete, or mist drifting over a hill at dawn.",
@@ -53,9 +51,8 @@ export const stories: StoryItem[] = [
     readTime: "3 min read",
     excerpt:
       "The sharpest photo isn't always the one you remember. Sometimes a slight motion blur or film grain holds the mood far better.",
-    r2Key: "stories/imperfect-frames.jpg",
-    fallbackUrl:
-      "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1400&q=85",
+    r2Key: "images/IMG_20261111_163216757_HDR.jpg",
+    fallbackUrl: "/images/IMG_20261111_163216757_HDR.jpg",
     content: [
       "Early on, I deleted any picture that wasn't tack-sharp. Over time I realized the photos I kept revisiting were the slightly imperfect ones—captured in a split second before the moment vanished.",
       "Warm tones, gentle shadows, and a bit of grain feel closer to how human memory actually works.",
