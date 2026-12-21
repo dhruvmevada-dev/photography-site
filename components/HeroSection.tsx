@@ -16,23 +16,31 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { photos } from "@/data/photos";
 import { getMediaUrl } from "@/lib/media";
+
+const HERO_PORTRAIT = {
+  r2Key: "images/hero-portrait.jpg",
+  fallbackUrl: "/images/hero-portrait.jpg",
+};
 
 interface Metrics {
   lensesW: number;
-  domainW: number;
+  nameW: number;
+  domainFullW: number;
   fW: number;
   fontSize: number;
   circlePx: number;
+  stageHalfW: number;
 }
 
 const DEFAULT_METRICS: Metrics = {
   lensesW: 160,
-  domainW: 410,
+  nameW: 320,
+  domainFullW: 410,
   fW: 22,
   fontSize: 52,
-  circlePx: 320,
+  circlePx: 300,
+  stageHalfW: 520,
 };
 
 function lerp(a: number, b: number, t: number) {
@@ -43,9 +51,10 @@ export function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
   const lensesRef = useRef<HTMLSpanElement>(null);
   const fRef = useRef<HTMLSpanElement>(null);
+  const nameRef = useRef<HTMLSpanElement>(null);
   const domainRef = useRef<HTMLSpanElement>(null);
 
-  const heroPhoto = photos[2];
+  const heroPhoto = HERO_PORTRAIT;
   const [metrics, setMetrics] = useState<Metrics>(DEFAULT_METRICS);
   const [ready, setReady] = useState(false);
 
@@ -55,7 +64,10 @@ export function HeroSection() {
   const mouseY = useSpring(rawMouseY, { stiffness: 130, damping: 22 });
 
   // 0 = single-line "lenses.dhruvmevada.dev"
-  // 1 = expanded "lenses [photo]f dhruvmevada.dev"
+  // 1 = 3-line editorial composition:
+  //     Line 1 (left):   lenses
+  //     Line 2 (center): [photo "o"]f
+  //     Line 3 (right):  dhruvmevada
   const introProgress = useMotionValue(0);
 
   const { scrollYProgress } = useScroll({
@@ -75,18 +87,39 @@ export function HeroSection() {
       Math.max(0, Math.min(1, intro * (1 - collapse)))
   );
 
-  // Measure real text widths (after fonts load and on resize)
+  // Measure real text widths & viewport bounds (after fonts load and on resize)
   const measure = () => {
-    if (!lensesRef.current || !fRef.current || !domainRef.current) return;
+    if (
+      !lensesRef.current ||
+      !fRef.current ||
+      !nameRef.current ||
+      !domainRef.current
+    )
+      return;
     const lensesW = lensesRef.current.offsetWidth;
     const fW = fRef.current.offsetWidth;
-    const domainW = domainRef.current.offsetWidth;
+    const nameW = nameRef.current.offsetWidth;
+    const domainFullW = domainRef.current.offsetWidth;
     const fontSize = parseFloat(
       getComputedStyle(lensesRef.current).fontSize || "52"
     );
     const vw = window.innerWidth;
-    const circlePx = Math.round(Math.min(340, Math.max(115, vw * 0.24)));
-    setMetrics({ lensesW, domainW, fW, fontSize, circlePx });
+    const vh = window.innerHeight;
+    const circlePx = Math.round(
+      Math.min(310, vh * 0.34, Math.max(140, vw * 0.22))
+    );
+    const horizontalPad = vw < 640 ? 24 : 56;
+    const stageHalfW = Math.min(560, vw / 2 - horizontalPad);
+
+    setMetrics({
+      lensesW,
+      nameW,
+      domainFullW,
+      fW,
+      fontSize,
+      circlePx,
+      stageHalfW,
+    });
     setReady(true);
   };
 
@@ -123,36 +156,53 @@ export function HeroSection() {
   // Pure GPU-composited layout math (zero reflow / zero string interpolation)
   const dotPx = Math.max(5, metrics.fontSize * 0.16);
   const gap0 = Math.max(1, metrics.fontSize * 0.04);
-  const gap1 = Math.max(6, metrics.fontSize * 0.24);
+  const gap1 = Math.max(4, metrics.fontSize * 0.1);
 
-  const getPositions = (t: number) => {
-    const d = lerp(dotPx, metrics.circlePx, t);
-    const gL = lerp(gap0, gap1, t);
-    const gR = lerp(gap0, gap1, t);
-    // Smoothly open space for "f" after the dot starts expanding
-    const fT = Math.max(0, Math.min(1, (t - 0.35) / 0.55));
-    const fSpace = lerp(0, metrics.fW + gap1, fT);
+  // t = 0 (single centered line: lenses.dhruvmevada.dev)
+  const totalW0 =
+    metrics.lensesW + gap0 + dotPx + gap0 + metrics.domainFullW;
+  const startX0 = -totalW0 / 2;
+  const lensesLeftX0 = startX0;
+  const circleLeftX0 =
+    startX0 + metrics.lensesW + gap0 + dotPx / 2 - metrics.circlePx / 2;
+  const fLeftX0 = startX0 + metrics.lensesW + gap0 + dotPx + gap0;
+  const domainLeftX0 = startX0 + metrics.lensesW + gap0 + dotPx + gap0;
 
-    const totalW = metrics.lensesW + gL + d + gR + fSpace + metrics.domainW;
-    const startX = -totalW / 2;
+  // t = 1 (3-line layout: lenses [top-left], [photo]f [center], dhruvmevada [bottom-right])
+  // Tuck "lenses" close to the left of "O" and "dhruvmevada" close under/right of "O"
+  // so both have symmetric proximity to the center circle.
+  const line2W = metrics.circlePx + gap1 + metrics.fW;
+  const circleLeftX1 = -line2W / 2;
+  const fLeftX1 = circleLeftX1 + metrics.circlePx + gap1;
 
-    return {
-      lensesLeftX: startX,
-      circleLeftX:
-        startX + metrics.lensesW + gL + d / 2 - metrics.circlePx / 2,
-      fLeftX: startX + metrics.lensesW + gL + d + gR,
-      domainLeftX: startX + metrics.lensesW + gL + d + gR + fSpace,
-      circleScale: d / metrics.circlePx,
-    };
-  };
+  const lensesLeftX1 = Math.max(
+    -metrics.stageHalfW,
+    circleLeftX1 - metrics.lensesW + metrics.circlePx * 0.15
+  );
+  const lensesY1 = -(metrics.circlePx / 2 + metrics.fontSize * 0.95);
 
-  const lensesX = useTransform(expansion, (t) => getPositions(t).lensesLeftX);
-  const domainX = useTransform(expansion, (t) => getPositions(t).domainLeftX);
-  const fX = useTransform(expansion, (t) => getPositions(t).fLeftX);
+  // Right-align "dhruvmevada" close under/right of "O" (since ".dev" fades out when expanded)
+  const domainLeftX1 = Math.min(
+    metrics.stageHalfW - metrics.nameW,
+    circleLeftX1 + metrics.circlePx * 0.25
+  );
+  const domainY1 = metrics.circlePx / 2 + metrics.fontSize * 1.15;
+
+  const lensesX = useTransform(expansion, (t) =>
+    lerp(lensesLeftX0, lensesLeftX1, t)
+  );
+  const lensesY = useTransform(expansion, (t) => lerp(0, lensesY1, t));
+
+  const domainX = useTransform(expansion, (t) =>
+    lerp(domainLeftX0, domainLeftX1, t)
+  );
+  const domainY = useTransform(expansion, (t) => lerp(0, domainY1, t));
+
+  const fX = useTransform(expansion, (t) => lerp(fLeftX0, fLeftX1, t));
 
   const circleX = useTransform(
     [expansion, mouseX],
-    ([t, mx]: number[]) => getPositions(t).circleLeftX + mx * t
+    ([t, mx]: number[]) => lerp(circleLeftX0, circleLeftX1, t) + mx * t
   );
   const circleY = useTransform([expansion, mouseY], ([t, my]: number[]) => {
     const dotBaselineOffset = metrics.fontSize * 0.25;
@@ -161,11 +211,13 @@ export function HeroSection() {
   });
   const circleScale = useTransform(
     expansion,
-    (t) => getPositions(t).circleScale
+    (t) => lerp(dotPx, metrics.circlePx, t) / metrics.circlePx
   );
 
   const photoOpacity = useTransform(expansion, [0.16, 0.78], [0, 1]);
   const fOpacity = useTransform(expansion, [0.42, 0.88], [0, 1]);
+  // ".dev" disappears when zoomed/expanded, and reappears when collapsing inline
+  const devOpacity = useTransform(expansion, [0.1, 0.55], [1, 0]);
   const taglineOpacity = useTransform(expansion, [0.65, 1], [0, 1]);
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
@@ -202,9 +254,9 @@ export function HeroSection() {
           >
             <Image
               src={getMediaUrl(heroPhoto)}
-              alt={heroPhoto.title}
+              alt="Dhruv Mevada taking a photo"
               fill
-              className="scale-110 object-cover object-center blur-xl saturate-125"
+              className="scale-110 object-cover object-[50%_40%] opacity-100 blur-xl saturate-125"
               priority
             />
             <div
@@ -218,20 +270,20 @@ export function HeroSection() {
 
           {/* Center GPU-Animated Typography + Expanding Dot */}
           <h1
-            className={`relative z-20 flex h-[1em] w-0 items-center justify-center whitespace-nowrap font-display text-[clamp(1.25rem,3.6vw,3.75rem)] font-extrabold leading-none tracking-tight text-white transition-opacity duration-200 ${
+            className={`relative z-20 flex h-[1em] w-0 items-center justify-center whitespace-nowrap font-display text-[clamp(1.4rem,3.8vw,3.75rem)] font-extrabold leading-none tracking-tight text-white transition-opacity duration-200 ${
               ready ? "opacity-100" : "opacity-0"
             }`}
           >
-            {/* "lenses" */}
+            {/* "lenses" -> Line 1 (left-aligned) */}
             <motion.span
               ref={lensesRef}
-              style={{ x: lensesX }}
+              style={{ x: lensesX, y: lensesY }}
               className="absolute left-0 will-change-transform"
             >
               lenses
             </motion.span>
 
-            {/* Expanding "." -> Circular Photo "o" */}
+            {/* Expanding "." -> Circular Photo "o" on Line 2 (center) */}
             <motion.span
               style={{
                 width: metrics.circlePx,
@@ -248,15 +300,15 @@ export function HeroSection() {
               >
                 <Image
                   src={getMediaUrl(heroPhoto)}
-                  alt={heroPhoto.title}
+                  alt="Dhruv Mevada taking a photo"
                   fill
-                  className="object-cover object-center"
+                  className="object-cover object-[50%_40%]"
                   priority
                 />
               </motion.span>
             </motion.span>
 
-            {/* Appearing "f" to complete "of" */}
+            {/* Appearing "f" on Line 2 (center, snug right of "o") */}
             <motion.span
               ref={fRef}
               style={{ x: fX, opacity: fOpacity }}
@@ -265,13 +317,14 @@ export function HeroSection() {
               f
             </motion.span>
 
-            {/* "dhruvmevada.dev" */}
+            {/* "dhruvmevada(.dev)" -> Line 3 (right-aligned) */}
             <motion.span
               ref={domainRef}
-              style={{ x: domainX }}
+              style={{ x: domainX, y: domainY }}
               className="absolute left-0 will-change-transform"
             >
-              dhruvmevada.dev
+              <span ref={nameRef}>dhruvmevada</span>
+              <motion.span style={{ opacity: devOpacity }}>.dev</motion.span>
             </motion.span>
           </h1>
 
