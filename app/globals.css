@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --cream: #f7f4eb;
-  --cream-soft: #fcfaf4;
-  --obsidian: #181918;
-  --obsidian-card: #222422;
-  --emerald: #3fa35b;
-  --emerald-bright: #4fbe6e;
-  --muted: #7a7a74;
-  --border-light: rgba(24, 25, 24, 0.12);
-  --border-dark: rgba(247, 244, 235, 0.14);
+  --cream: #faf6f0;
+  --cream-soft: #f3ede4;
+  --obsidian: #1f1c1a;
+  --obsidian-card: #292522;
+  --emerald: #c86d51;
+  --emerald-bright: #df8265;
+  --muted: #78716c;
+  --border-light: rgba(31, 28, 26, 0.12);
+  --border-dark: rgba(250, 246, 240, 0.14);
 }
 
 @theme inline {
@@ -41,8 +41,7 @@ body {
   color: #ffffff;
 }
 
-/* Subtle film grain overlay for editorial warmth */
 .film-grain {
-  background-image: radial-gradient(rgba(24, 25, 24, 0.04) 1px, transparent 0);
+  background-image: radial-gradient(rgba(31, 28, 26, 0.04) 1px, transparent 0);
   background-size: 24px 24px;
 }

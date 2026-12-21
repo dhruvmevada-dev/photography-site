@@ -14,19 +14,16 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-obsidian/10 bg-cream/90 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
-        {/* Brand */}
         <Link
           href="/"
           className="group flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-obsidian"
         >
           <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-accent opacity-60" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-accent" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-accent transition-transform group-hover:scale-125" />
           </span>
           <span>{siteConfig.name}</span>
         </Link>
 
-        {/* Desktop Nav */}
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {siteConfig.navLinks.map((link) => {
             const isActive =
@@ -56,13 +53,12 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* CTA + Mobile Toggle */}
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
             className="hidden items-center gap-1.5 rounded-full bg-emerald-accent px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:scale-[1.03] hover:bg-emerald-bright md:inline-flex"
           >
-            <span>Contact</span>
+            <span>Say Hello</span>
             <ArrowUpRight className="h-4 w-4" />
           </Link>
 
@@ -78,7 +74,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -114,7 +109,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-emerald-accent px-5 py-3 text-sm font-semibold text-white"
               >
-                <span>Book a Session</span>
+                <span>Say Hello</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>

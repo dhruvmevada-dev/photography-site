@@ -19,16 +19,15 @@ export default function ContactPage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="font-mono text-xs uppercase tracking-widest text-muted">
-              Get in Touch
+              Say Hello
             </p>
             <h1 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.98] tracking-tight text-obsidian sm:text-5xl">
-              Let’s Plan Your{" "}
-              <span className="text-obsidian/45">Session</span>
+              Leave a <span className="text-obsidian/45">Quick Note</span>
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-obsidian/75 sm:text-base">
-              Share your vision, preferred dates, and location. We typically
-              respond within 24–48 hours with availability and a tailored
-              proposal.
+              I don’t take on paid shoots or client bookings, but I always love
+              connecting with fellow photography enthusiasts, travelers, or
+              anyone who enjoyed a frame or story here.
             </p>
 
             <div className="mt-8 space-y-4 border-t border-obsidian/10 pt-6 text-sm">
@@ -43,7 +42,7 @@ export default function ContactPage() {
               </div>
               <div className="flex items-center gap-3 text-obsidian/85">
                 <MapPin className="h-4 w-4 text-emerald-accent" />
-                <span>{siteConfig.location} · Worldwide</span>
+                <span>{siteConfig.location}</span>
               </div>
             </div>
           </div>
@@ -58,18 +57,17 @@ export default function ContactPage() {
                 >
                   <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-accent" />
                   <h2 className="mt-4 font-display text-2xl font-bold text-obsidian">
-                    Inquiry Received
+                    Note Sent
                   </h2>
                   <p className="mt-2 text-sm text-muted">
-                    Thank you for reaching out. We’ll reply to your inbox
-                    shortly.
+                    Thanks for stopping by and writing—I appreciate it!
                   </p>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
                     className="mt-6 rounded-full bg-obsidian px-6 py-2.5 text-xs font-semibold text-cream"
                   >
-                    Send Another Note
+                    Write Another Note
                   </button>
                 </motion.div>
               ) : (
@@ -87,7 +85,7 @@ export default function ContactPage() {
                         name="name"
                         required
                         type="text"
-                        placeholder="Alex Rivera"
+                        placeholder="Maya"
                         className="mt-2 w-full rounded-xl border border-obsidian/15 bg-cream px-4 py-3 text-sm text-obsidian focus:border-emerald-accent focus:outline-none"
                       />
                     </div>
@@ -96,51 +94,13 @@ export default function ContactPage() {
                         htmlFor="email"
                         className="block text-xs font-semibold uppercase tracking-wider text-obsidian/70"
                       >
-                        Email Address
+                        Email (Optional)
                       </label>
                       <input
                         id="email"
                         name="email"
-                        required
                         type="email"
-                        placeholder="alex@example.com"
-                        className="mt-2 w-full rounded-xl border border-obsidian/15 bg-cream px-4 py-3 text-sm text-obsidian focus:border-emerald-accent focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="type"
-                        className="block text-xs font-semibold uppercase tracking-wider text-obsidian/70"
-                      >
-                        Session Type
-                      </label>
-                      <select
-                        id="type"
-                        name="type"
-                        className="mt-2 w-full rounded-xl border border-obsidian/15 bg-cream px-4 py-3 text-sm text-obsidian focus:border-emerald-accent focus:outline-none"
-                      >
-                        <option>Editorial & Commercial</option>
-                        <option>Portrait Session</option>
-                        <option>Wedding & Elopement</option>
-                        <option>Architecture & Spaces</option>
-                        <option>Print Inquiry</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="date"
-                        className="block text-xs font-semibold uppercase tracking-wider text-obsidian/70"
-                      >
-                        Target Date / Month
-                      </label>
-                      <input
-                        id="date"
-                        name="date"
-                        type="text"
-                        placeholder="e.g. October 2026"
+                        placeholder="maya@example.com"
                         className="mt-2 w-full rounded-xl border border-obsidian/15 bg-cream px-4 py-3 text-sm text-obsidian focus:border-emerald-accent focus:outline-none"
                       />
                     </div>
@@ -151,14 +111,14 @@ export default function ContactPage() {
                       htmlFor="message"
                       className="block text-xs font-semibold uppercase tracking-wider text-obsidian/70"
                     >
-                      Tell Us About Your Project
+                      Your Message
                     </label>
                     <textarea
                       id="message"
                       name="message"
                       required
-                      rows={4}
-                      placeholder="Location, mood, deliverables, or any questions..."
+                      rows={5}
+                      placeholder="Which photo caught your eye, or just say hi..."
                       className="mt-2 w-full rounded-xl border border-obsidian/15 bg-cream px-4 py-3 text-sm text-obsidian focus:border-emerald-accent focus:outline-none"
                     />
                   </div>
@@ -167,7 +127,7 @@ export default function ContactPage() {
                     type="submit"
                     className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-accent px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-emerald-bright sm:w-auto"
                   >
-                    <span>Send Inquiry</span>
+                    <span>Send Note</span>
                     <Send className="h-4 w-4" />
                   </button>
                 </form>

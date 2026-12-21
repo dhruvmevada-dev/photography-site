@@ -13,19 +13,20 @@ export function Footer() {
               <span>{siteConfig.availability}</span>
             </div>
             <h2 className="mt-5 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Have a story worth{" "}
-              <span className="text-emerald-bright">framing?</span>
+              Thanks for{" "}
+              <span className="text-emerald-bright">wandering through.</span>
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-cream/70 sm:text-base">
-              Available for editorial commissions, intimate weddings, portraits,
-              and architectural documentation worldwide.
+              This is a personal corner of the internet for random frames,
+              natural light, and the small stories behind them. If a photo
+              resonated with you, feel free to drop a note.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-emerald-accent px-6 py-3 text-sm font-semibold text-white transition-all hover:scale-[1.03] hover:bg-emerald-bright"
               >
-                <span>Start a Conversation</span>
+                <span>Say Hello</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <a
@@ -58,7 +59,7 @@ export function Footer() {
                     href="/contact"
                     className="text-cream/80 transition-colors hover:text-emerald-bright"
                   >
-                    Contact
+                    Say Hello
                   </Link>
                 </li>
               </ul>
@@ -66,7 +67,7 @@ export function Footer() {
 
             <div>
               <h3 className="font-mono text-xs uppercase tracking-widest text-cream/50">
-                Social
+                Elsewhere
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {siteConfig.socials.map((social) => (
@@ -87,24 +88,22 @@ export function Footer() {
 
             <div className="col-span-2 sm:col-span-1">
               <h3 className="font-mono text-xs uppercase tracking-widest text-cream/50">
-                Studios
+                Note
               </h3>
               <p className="mt-4 text-sm leading-relaxed text-cream/80">
                 {siteConfig.location}
               </p>
               <p className="mt-2 text-xs text-cream/50">
-                Worldwide travel available on request.
+                Just a passion project—no bookings or commercial shoots.
               </p>
             </div>
           </div>
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 text-xs text-cream/50 sm:flex-row sm:items-center">
-          <p>
-            © 2026 {siteConfig.studioTitle}. All rights reserved.
-          </p>
+          <p>© 2026 {siteConfig.studioTitle}.</p>
           <p className="font-mono">
-            Built with Next.js · Ready for Cloudflare R2
+            Personal Visual Diary · Cloudflare R2 Ready
           </p>
         </div>
       </div>

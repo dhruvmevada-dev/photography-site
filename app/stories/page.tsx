@@ -22,7 +22,8 @@ export default function StoriesPage() {
           Behind the <span className="text-obsidian/45">Lens</span>
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-          Field notes, lighting studies, and reflections on slow photography.
+          Personal notes, travel memories, and small reflections on noticing
+          light.
         </p>
 
         <div className="mt-12 grid gap-8 md:grid-cols-3">

@@ -1,37 +1,40 @@
 export const siteConfig = {
-  name: "LUMINA",
-  tagline: "Turning Moments Into Memories",
-  photographer: "Avery Lin",
-  studioTitle: "Avery Lin Studio — Fine Art & Editorial Photography",
+  name: "DREW.LENS",
+  tagline: "Chasing Light in Everyday Moments",
+  photographer: "Drew",
+  studioTitle: "Drew — Personal Photography & Visual Journal",
   description:
-    "Editorial, portrait, travel, and architectural photography crafted with natural light, timeless color, and authentic storytelling.",
+    "A personal collection of spontaneous frames, quiet street corners, natural light, and the stories behind the moments that made me pause.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://photo.yourdomain.com",
   email: "hello@yourdomain.com",
-  location: "Kyoto & San Francisco",
-  availability: "Booking 2026–2027 Commissions",
+  location: "Wandering with a camera",
+  availability: "Personal Visual Diary · Not for Hire",
   socials: [
-    { label: "Instagram", href: "https://instagram.com", handle: "@averylin.lens" },
-    { label: "Behance", href: "https://behance.net", handle: "averylin" },
-    { label: "Pinterest", href: "https://pinterest.com", handle: "averylin" },
+    { label: "Instagram", href: "https://instagram.com", handle: "@drew.frames" },
+    { label: "Unsplash", href: "https://unsplash.com", handle: "@drew" },
+    { label: "Pinterest", href: "https://pinterest.com", handle: "drew" },
   ],
   navLinks: [
     { label: "Home", href: "/" },
-    { label: "Gallery", href: "/gallery" },
+    { label: "Frames", href: "/gallery" },
     { label: "Stories", href: "/stories" },
     { label: "About", href: "/about" },
   ],
-  stats: [
+  pillars: [
     {
-      value: "1,000+",
-      label: "Editorial frames, intimate weddings & commercial campaigns delivered.",
+      value: "Unplanned",
+      label:
+        "No staged sets or shot lists—just moments noticed while walking, commuting, or traveling.",
     },
     {
-      value: "15+",
-      label: "Cities & international destinations documented on digital and 35mm film.",
+      value: "Light First",
+      label:
+        "Drawn to golden-hour shadows, rain reflections, and quiet corners that usually go unseen.",
     },
     {
-      value: "500+",
-      label: "Couples, creative directors, architects & independent brands served.",
+      value: "With a Story",
+      label:
+        "Every photograph here carries a memory, a feeling, or a small note from the day it was clicked.",
     },
   ],
 } as const;
