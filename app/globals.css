@@ -1,25 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --cream: #faf6f0;
-  --cream-soft: #f3ede4;
-  --obsidian: #1f1c1a;
-  --obsidian-card: #292522;
-  --emerald: #c86d51;
-  --emerald-bright: #df8265;
-  --muted: #78716c;
-  --border-light: rgba(31, 28, 26, 0.12);
-  --border-dark: rgba(250, 246, 240, 0.14);
+  --canvas: #141414;
+  --canvas-elevated: #1c1c1c;
+  --ink: #f5f3ee;
+  --ink-muted: #8e8e88;
+  --cobalt: #0d4ec2;
+  --cobalt-deep: #062b73;
+  --border-subtle: rgba(245, 243, 238, 0.12);
 }
 
 @theme inline {
-  --color-cream: var(--cream);
-  --color-cream-soft: var(--cream-soft);
-  --color-obsidian: var(--obsidian);
-  --color-obsidian-card: var(--obsidian-card);
-  --color-emerald-accent: var(--emerald);
-  --color-emerald-bright: var(--emerald-bright);
-  --color-muted: var(--muted);
+  --color-canvas: var(--canvas);
+  --color-canvas-elevated: var(--canvas-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-deep: var(--cobalt-deep);
+  /* Map legacy semantic tokens so inner pages stay cohesive */
+  --color-cream: var(--canvas);
+  --color-cream-soft: var(--canvas-elevated);
+  --color-obsidian: var(--ink);
+  --color-obsidian-card: var(--canvas-elevated);
+  --color-emerald-accent: var(--cobalt);
+  --color-emerald-bright: #3b82f6;
+  --color-muted: var(--ink-muted);
+  --font-condensed: var(--font-anton);
   --font-display: var(--font-space-grotesk);
   --font-sans: var(--font-plus-jakarta);
   --font-mono: var(--font-jetbrains-mono);
@@ -30,18 +36,13 @@ html {
 }
 
 body {
-  background-color: var(--cream);
-  color: var(--obsidian);
+  background-color: var(--canvas);
+  color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: var(--emerald);
+  background-color: var(--cobalt);
   color: #ffffff;
-}
-
-.film-grain {
-  background-image: radial-gradient(rgba(31, 28, 26, 0.04) 1px, transparent 0);
-  background-size: 24px 24px;
 }

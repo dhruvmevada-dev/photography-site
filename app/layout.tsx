@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Anton,
+  Space_Grotesk,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PortfolioJsonLd } from "@/components/JsonLd";
+
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+});
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -32,12 +43,12 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    "photography portfolio",
-    "editorial photography",
-    "portrait photographer",
-    "wedding photography",
-    "fine art photography",
-    "architectural photography",
+    "personal photography",
+    "visual journal",
+    "street photography",
+    "everyday moments",
+    "photo stories",
+    "35mm film",
   ],
   authors: [{ name: siteConfig.photographer }],
   creator: siteConfig.photographer,
@@ -75,9 +86,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${anton.variable} ${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-cream text-obsidian">
+      <body className="min-h-full flex flex-col bg-canvas text-ink">
         <PortfolioJsonLd />
         <Navbar />
         <main className="flex-1">{children}</main>

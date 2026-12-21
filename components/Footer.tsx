@@ -1,110 +1,99 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Camera } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/site";
+import { photos } from "@/data/photos";
+import { getMediaUrl } from "@/lib/media";
 
 export function Footer() {
+  const footerPhoto = photos[2];
+
   return (
-    <footer className="bg-obsidian text-cream">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        <div className="grid gap-12 border-b border-cream/15 pb-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cream/15 px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-emerald-bright">
-              <Camera className="h-3.5 w-3.5" />
-              <span>{siteConfig.availability}</span>
-            </div>
-            <h2 className="mt-5 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Thanks for{" "}
-              <span className="text-emerald-bright">wandering through.</span>
-            </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-cream/70 sm:text-base">
-              This is a personal corner of the internet for random frames,
-              natural light, and the small stories behind them. If a photo
-              resonated with you, feel free to drop a note.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-accent px-6 py-3 text-sm font-semibold text-white transition-all hover:scale-[1.03] hover:bg-emerald-bright"
-              >
-                <span>Say Hello</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="text-sm font-medium text-cream/80 underline decoration-cream/30 underline-offset-4 transition-colors hover:text-white"
-              >
-                {siteConfig.email}
-              </a>
+    <footer className="border-t border-ink/10 bg-canvas text-ink">
+      <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-10 lg:py-20">
+        <div className="grid items-end gap-12 lg:grid-cols-12">
+          {/* Left: Giant LET'S TALK. -> + 3 Bracketed Columns */}
+          <div className="flex flex-col justify-between lg:col-span-7">
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-4 font-condensed text-6xl uppercase leading-none tracking-tight text-ink transition-colors hover:text-cobalt sm:text-8xl lg:text-[7.5rem]"
+            >
+              <span>Let&apos;s Talk.</span>
+              <ArrowRight className="h-10 w-10 transition-transform duration-300 group-hover:translate-x-3 sm:h-14 sm:w-14" />
+            </Link>
+
+            <div className="mt-14 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:mt-24">
+              <div>
+                <p className="font-mono text-xs text-ink-muted">[ Q ]</p>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {siteConfig.navLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-ink/80 transition-colors hover:text-ink"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <p className="font-mono text-xs text-ink-muted">[ S ]</p>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {siteConfig.socials.map((social) => (
+                    <li key={social.label}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-ink/80 transition-colors hover:text-ink"
+                      >
+                        <span>{social.label}</span>
+                        <span className="text-xs opacity-60">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="col-span-2 sm:col-span-1">
+                <p className="font-mono text-xs text-ink-muted">[ C ]</p>
+                <ul className="mt-4 space-y-2 text-sm text-ink/80">
+                  <li>
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="transition-colors hover:text-ink"
+                    >
+                      {siteConfig.email}
+                    </a>
+                  </li>
+                  <li className="text-ink-muted">{siteConfig.location}</li>
+                  <li className="text-xs text-ink-muted">
+                    Personal Hobby · Not for Hire
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-6 lg:justify-items-end">
-            <div>
-              <h3 className="font-mono text-xs uppercase tracking-widest text-cream/50">
-                Explore
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                {siteConfig.navLinks.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="text-cream/80 transition-colors hover:text-emerald-bright"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link
-                    href="/contact"
-                    className="text-cream/80 transition-colors hover:text-emerald-bright"
-                  >
-                    Say Hello
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-mono text-xs uppercase tracking-widest text-cream/50">
-                Elsewhere
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                {siteConfig.socials.map((social) => (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-cream/80 transition-colors hover:text-emerald-bright"
-                    >
-                      <span>{social.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="col-span-2 sm:col-span-1">
-              <h3 className="font-mono text-xs uppercase tracking-widest text-cream/50">
-                Note
-              </h3>
-              <p className="mt-4 text-sm leading-relaxed text-cream/80">
-                {siteConfig.location}
-              </p>
-              <p className="mt-2 text-xs text-cream/50">
-                Just a passion project—no bookings or commercial shoots.
-              </p>
+          {/* Right: Crisp Featured Portrait Frame */}
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/3.6] w-full overflow-hidden bg-canvas-elevated">
+              <Image
+                src={getMediaUrl(footerPhoto)}
+                alt={footerPhoto.title}
+                fill
+                className="object-cover"
+              />
             </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 text-xs text-cream/50 sm:flex-row sm:items-center">
-          <p>© 2026 {siteConfig.studioTitle}.</p>
-          <p className="font-mono">
-            Personal Visual Diary · Cloudflare R2 Ready
-          </p>
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-ink/10 pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
+          <p>© 2026 {siteConfig.photographer}. All moments kept with care.</p>
+          <p className="font-mono">Personal Visual Diary · Cloudflare R2 Ready</p>
         </div>
       </div>
     </footer>
