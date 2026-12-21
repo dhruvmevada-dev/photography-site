@@ -1,11 +1,11 @@
 export const siteConfig = {
-  name: "DREW.LENS",
+  name: "lenses.dhruvmevada.dev",
   tagline: "Chasing Light in Everyday Moments",
-  photographer: "Drew",
-  studioTitle: "Drew — Personal Photography & Visual Journal",
+  photographer: "Dhruv Mevada",
+  studioTitle: "lenses.dhruvmevada.dev — Personal Photography & Visual Journal",
   description:
     "A personal collection of spontaneous frames, quiet street corners, natural light, and the stories behind the moments that made me pause.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://photo.yourdomain.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://lenses.dhruvmevada.dev",
   email: "hello@yourdomain.com",
   location: "Wandering with a camera",
   availability: "Personal Visual Diary · Not for Hire",

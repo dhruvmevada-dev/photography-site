@@ -1,48 +1,93 @@
 "use client";
 
-import { useRef, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import {
   motion,
   useMotionValue,
-  useSpring,
   useScroll,
+  useSpring,
   useTransform,
 } from "framer-motion";
 import { photos } from "@/data/photos";
 import { getMediaUrl } from "@/lib/media";
-import { siteConfig } from "@/lib/site";
 
 export function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
   const heroPhoto = photos[2];
+  const [introDone, setIntroDone] = useState(false);
 
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const boxX = useSpring(rawX, { stiffness: 150, damping: 20 });
-  const boxY = useSpring(rawY, { stiffness: 150, damping: 20 });
+  const rawMouseX = useMotionValue(0);
+  const rawMouseY = useMotionValue(0);
+  const mouseX = useSpring(rawMouseX, { stiffness: 130, damping: 22 });
+  const mouseY = useSpring(rawMouseY, { stiffness: 130, damping: 22 });
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end start"],
+    offset: ["start start", "end end"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    mass: 0.35,
   });
 
-  const textLeftX = useTransform(scrollYProgress, [0, 1], [0, -70]);
-  const textRightX = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const frameScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  // Shrink the blue background card with scroll to reveal the canvas underneath
+  const bgScale = useTransform(smoothProgress, [0, 0.9], [1, 0.86]);
+  const bgRadius = useTransform(smoothProgress, [0, 0.9], [0, 32]);
+
+  // Center round image <-> small "." dot
+  const circleScale = useTransform(smoothProgress, [0, 0.85], [1, 0.025]);
+  const photoOpacity = useTransform(smoothProgress, [0, 0.5], [1, 0]);
+  const taglineOpacity = useTransform(smoothProgress, [0, 0.3], [1, 0]);
+
+  // "lenses" glides from top-left (0,0) to just left of center dot (50%, 50%)
+  const lensesLeft = useTransform(smoothProgress, [0, 0.85], ["0%", "50%"]);
+  const lensesTop = useTransform(smoothProgress, [0, 0.85], ["0%", "50%"]);
+  const lensesTranslateX = useTransform(
+    smoothProgress,
+    [0, 0.85],
+    ["0%", "-106%"]
+  );
+  const lensesTranslateY = useTransform(
+    smoothProgress,
+    [0, 0.85],
+    ["0%", "-50%"]
+  );
+  const lensesScale = useTransform(smoothProgress, [0, 0.85], [1, 0.55]);
+
+  // "dhruvmevada.dev" glides from bottom-right (0,0) to just right of center dot (50%, 50%)
+  const domainRight = useTransform(smoothProgress, [0, 0.85], ["0%", "50%"]);
+  const domainBottom = useTransform(smoothProgress, [0, 0.85], ["0%", "50%"]);
+  const domainTranslateX = useTransform(
+    smoothProgress,
+    [0, 0.85],
+    ["0%", "104%"]
+  );
+  const domainTranslateY = useTransform(
+    smoothProgress,
+    [0, 0.85],
+    ["0%", "50%"]
+  );
+  const domainScale = useTransform(smoothProgress, [0, 0.85], [1, 0.82]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIntroDone(true), 380);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
     const normX = (e.clientX - rect.left) / rect.width - 0.5;
     const normY = (e.clientY - rect.top) / rect.height - 0.5;
-    rawX.set(normX * 42);
-    rawY.set(normY * 28);
+    rawMouseX.set(normX * 24);
+    rawMouseY.set(normY * 18);
   };
 
   const handleMouseLeave = () => {
-    rawX.set(0);
-    rawY.set(0);
+    rawMouseX.set(0);
+    rawMouseY.set(0);
   };
 
   return (
@@ -50,97 +95,120 @@ export function HeroSection() {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative -mt-16 flex min-h-screen w-full items-center justify-center overflow-hidden bg-cobalt select-none"
+      className="relative -mt-16 h-[175vh] w-full bg-canvas select-none"
     >
-      {/* Vibrant Cobalt Backdrop + Soft Blurred Portrait */}
-      <div className="absolute inset-0">
-        <Image
-          src={getMediaUrl(heroPhoto)}
-          alt={heroPhoto.title}
-          fill
-          className="scale-110 object-cover object-center opacity-75 blur-xl brightness-100 saturate-125"
-          priority
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 45%, rgba(20,86,209,0.22) 0%, rgba(10,58,168,0.68) 100%)",
-          }}
-        />
-      </div>
-
-      {/* Interactive Viewfinder Crop Box with Scroll Scale & Cursor Spring */}
-      <motion.div
-        style={{ x: boxX, y: boxY, scale: frameScale }}
-        initial={{ clipPath: "inset(25% 25% 25% 25%)", opacity: 0 }}
-        animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 h-[340px] w-[280px] border border-white/90 shadow-2xl sm:h-[430px] sm:w-[370px] lg:h-[490px] lg:w-[430px]"
-      >
-        <div className="relative h-full w-full overflow-hidden">
-          <Image
-            src={getMediaUrl(heroPhoto)}
-            alt={heroPhoto.title}
-            fill
-            className="object-cover object-center"
-            priority
-          />
-          <div className="pointer-events-none absolute inset-0 bg-cobalt/10 mix-blend-color" />
-        </div>
-
-        {/* 4 Corner Anchor Handles */}
-        <span className="absolute -left-1 -top-1 h-2.5 w-2.5 bg-white" />
-        <span className="absolute -right-1 -top-1 h-2.5 w-2.5 bg-white" />
-        <span className="absolute -bottom-1 -left-1 h-2.5 w-2.5 bg-white" />
-        <span className="absolute -bottom-1 -right-1 h-2.5 w-2.5 bg-white" />
-
-        {/* Subtle Center Focus Reticle */}
+      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
+        {/* Shrinking Cobalt Frame */}
         <motion.div
-          animate={{ opacity: [0.35, 0.75, 0.35], scale: [0.96, 1.04, 0.96] }}
-          transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/60"
-        />
-      </motion.div>
+          style={{ scale: bgScale, borderRadius: bgRadius }}
+          className="relative flex h-full w-full items-center justify-center overflow-hidden bg-cobalt shadow-2xl"
+        >
+          {/* Blurred Photo Atmosphere */}
+          <div className="absolute inset-0">
+            <Image
+              src={getMediaUrl(heroPhoto)}
+              alt={heroPhoto.title}
+              fill
+              className="scale-110 object-cover object-center opacity-70 blur-xl saturate-125"
+              priority
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 45%, rgba(19,82,209,0.28) 0%, rgba(10,48,136,0.72) 100%)",
+              }}
+            />
+          </div>
 
-      {/* Aligned 1360px Editorial Typography Overlay with Scroll Parallax */}
-      <div className="pointer-events-none absolute inset-0 z-20 mx-auto flex max-w-[1360px] flex-col justify-between px-6 pb-10 pt-24 sm:px-10 sm:pb-12 sm:pt-28">
-        <motion.div style={{ x: textLeftX }} className="overflow-hidden">
-          <motion.h1
-            initial={{ y: "100%" }}
-            animate={{ y: "0%" }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-[4rem] font-extrabold uppercase leading-[0.88] tracking-tight text-white sm:text-[6.5rem] lg:text-[8.5rem]"
-          >
-            {siteConfig.photographer}
-          </motion.h1>
-        </motion.div>
-
-        <div className="flex items-end justify-between gap-4">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.6 }}
-            className="hidden max-w-xs font-serif-accent text-xl italic leading-snug text-white/95 sm:block"
-          >
-            &ldquo;Not a studio—just random frames, natural light, and the
-            stories that made me pause.&rdquo;
-          </motion.p>
-
+          {/* Center Dot <-> Growing Round Portrait */}
           <motion.div
-            style={{ x: textRightX }}
-            className="ml-auto overflow-hidden"
+            initial={{ scale: 0.025 }}
+            animate={{ scale: introDone ? 1 : 0.025 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex items-center justify-center"
           >
-            <motion.span
-              initial={{ y: "100%" }}
-              animate={{ y: "0%" }}
-              transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="block font-display text-[4rem] font-extrabold uppercase leading-[0.88] tracking-tight text-white sm:text-[6.5rem] lg:text-[8.5rem]"
+            <motion.div
+              style={{
+                scale: circleScale,
+                x: mouseX,
+                y: mouseY,
+              }}
+              className="relative h-[270px] w-[270px] overflow-hidden rounded-full border-2 border-white/90 bg-white shadow-2xl sm:h-[360px] sm:w-[360px] lg:h-[400px] lg:w-[400px]"
             >
-              Frames
-            </motion.span>
+              <motion.div
+                style={{ opacity: photoOpacity }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: introDone ? 1 : 0 }}
+                transition={{ duration: 0.65, delay: 0.15 }}
+                className="relative h-full w-full"
+              >
+                <Image
+                  src={getMediaUrl(heroPhoto)}
+                  alt={heroPhoto.title}
+                  fill
+                  className="object-cover object-center"
+                  priority
+                />
+              </motion.div>
+            </motion.div>
           </motion.div>
-        </div>
+
+          {/* Typography Overlay Stage */}
+          <div className="pointer-events-none absolute inset-0 z-20 mx-auto max-w-6xl px-6 pb-10 pt-24 sm:px-10 sm:pb-12 sm:pt-28">
+            <div className="relative h-full w-full">
+              {/* "lenses" */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                style={{
+                  left: lensesLeft,
+                  top: lensesTop,
+                  x: lensesTranslateX,
+                  y: lensesTranslateY,
+                  scale: lensesScale,
+                }}
+                className="absolute origin-right"
+              >
+                <h1 className="whitespace-nowrap font-display text-4xl font-extrabold leading-none tracking-tight text-white sm:text-6xl lg:text-8xl">
+                  lenses
+                </h1>
+              </motion.div>
+
+              {/* Tagline (bottom-left) */}
+              <motion.p
+                style={{ opacity: taglineOpacity }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: introDone ? 1 : 0 }}
+                transition={{ delay: 0.45, duration: 0.5 }}
+                className="absolute bottom-0 left-0 hidden max-w-xs text-sm leading-relaxed text-white/90 sm:block"
+              >
+                Not a studio—just random frames, natural light, and the stories
+                that made me pause.
+              </motion.p>
+
+              {/* "dhruvmevada.dev" */}
+              <motion.div
+                initial={{ opacity: 0, y: -24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                style={{
+                  right: domainRight,
+                  bottom: domainBottom,
+                  x: domainTranslateX,
+                  y: domainTranslateY,
+                  scale: domainScale,
+                }}
+                className="absolute origin-left"
+              >
+                <span className="block whitespace-nowrap font-display text-2xl font-extrabold leading-none tracking-tight text-white sm:text-4xl lg:text-6xl">
+                  dhruvmevada.dev
+                </span>
+              </motion.div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

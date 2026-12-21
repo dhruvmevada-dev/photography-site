@@ -1,27 +1,32 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 import { photos } from "@/data/photos";
 import { getMediaUrl } from "@/lib/media";
 
 export function Footer() {
+  const pathname = usePathname();
+  const isContactPage = pathname === "/contact";
   const footerPhoto = photos[2];
 
   return (
     <footer className="bg-darkroom text-white">
-      <div className="mx-auto max-w-[1360px] px-6 py-16 sm:px-10 lg:py-24">
+      <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10 lg:py-24">
         <div className="grid items-end gap-12 lg:grid-cols-12">
           <div className="flex flex-col justify-between lg:col-span-7">
             <Link
-              href="/contact"
-              className="group inline-flex items-center gap-4 font-display text-5xl font-extrabold uppercase leading-none tracking-tight text-white transition-colors hover:text-cobalt-bright sm:text-7xl lg:text-[6.25rem]"
+              href={isContactPage ? "/gallery" : "/contact"}
+              className="group inline-flex items-center gap-4 font-display text-5xl font-extrabold uppercase leading-none tracking-tight text-white transition-colors hover:text-cobalt-bright sm:text-7xl"
             >
-              <span>Let&apos;s Talk.</span>
-              <ArrowRight className="h-9 w-9 transition-transform duration-300 group-hover:translate-x-3 sm:h-12 sm:w-12" />
+              <span>{isContactPage ? "See Frames." : "Let's Talk."}</span>
+              <ArrowRight className="h-9 w-9 transition-transform duration-300 group-hover:translate-x-2 sm:h-11 sm:w-11" />
             </Link>
 
-            <div className="mt-14 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:mt-24">
+            <div className="mt-14 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:mt-20">
               <div>
                 <p className="font-mono text-xs text-white/45">[ Q ]</p>
                 <ul className="mt-4 space-y-2 text-sm">
@@ -78,7 +83,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3.6] w-full overflow-hidden bg-darkroom-card">
+            <div className="relative aspect-[4/3.5] w-full overflow-hidden bg-darkroom-card">
               <Image
                 src={getMediaUrl(footerPhoto)}
                 alt={footerPhoto.title}
